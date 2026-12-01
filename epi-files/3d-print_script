@@ -31,9 +31,13 @@ function download_appimage(){
 	then
 		rm -f ${DEST_DOWNLOAD}"$1"
 	fi
-	LNK=${URL}"$2"
-	dpkg --compare-versions $(lliurex-version -n) lt 25 && LNK=$CREALITY_URL
-	wget $LNK -O ${DEST_DOWNLOAD}"$1"
+
+	if [[ $1 == $CREALITY_DEST_FILE ]]
+	then
+		wget ${CREALITY_URL} -O ${DEST_DOWNLOAD}"$1"
+	else
+		wget ${URL}"$2" -O ${DEST_DOWNLOAD}"$1"
+	fi
 
 	if ! [ -s ${DEST_DOWNLOAD}"$1" ]
 	then
@@ -141,27 +145,27 @@ case $ACTION in
 		do
 			((pkgs_selected=pkgs_selected+1))
 			if [[ " $ix " == " ${SLIC3R_DEST_FILE} " ]];then
-				echo "Downlodading "${SLIC3R_DEST_FILE}
+				echo "Downloading "${SLIC3R_DEST_FILE}
 				res=$(download_appimage ${SLIC3R_DEST_FILE} ${SLIC3R_APPIMAGE})
 				if [ $res -ge 1 ];then
 					((errors=errors+1))
 				fi
 
 			elif [[ " $ix " ==  " ${CURA_DEST_FILE} " ]];then
-				echo "Downlodading "${CURA_DEST_FILE}
+				echo "Downloading "${CURA_DEST_FILE}
 				res=$(download_appimage ${CURA_DEST_FILE} ${CURA_APPIMAGE})
 				if [ $res -ge 1 ];then
 					((errors=errors+1))
 				fi
 
 			elif [[ " $ix " == " ${PRUSA_DEST_FILE} " ]];then
-			 	echo "Downlodading "${PRUSA_DEST_FILE}
+			 	echo "Downloading "${PRUSA_DEST_FILE}
 				res=$(download_appimage ${PRUSA_DEST_FILE} ${PRUSA_APPIMAGE})
 				if [ $res -ge 1 ];then
 					((errors=errors+1))
 				fi
 			elif [[ " $ix " == " ${CREALITY_DEST_FILE} " ]];then
-			 	echo "Downlodading "${CREALITY_DEST_FILE}
+			 	echo "Downloading "${CREALITY_DEST_FILE}
 				res=$(download_appimage ${CREALITY_DEST_FILE} ${CREALITY_APPIMAGE})
 				if [ $res -ge 1 ];then
 					((errors=errors+1))
@@ -241,10 +245,8 @@ case $ACTION in
 			fi
 		done
 
-		sleep 15
-
-		update-mime-database $MIME_DEST >/dev/null 2>/dev/null || true
-		update-desktop-database $DESKTOP_DEST >/dev/null 2>/dev/null || true
+		update-mime-database $MIME_DEST
+		update-desktop-database $DESKTOP_DEST
 
 		if [ $errors -ge $pkgs_selected ];then
 			exit 1
