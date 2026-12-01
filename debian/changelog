@@ -1,3 +1,9 @@
+zero-lliurex-3d-print (0.12.2) jammy; urgency=medium
+
+  * Use creality appimage 7.2.0 (newer aren't compatible with jammy)
+
+ -- Juanma1980 <juanma1980@gmail.com>  Tue, 01 Dec 2026 11:13:52 +0100
+
 zero-lliurex-3d-print (0.12.1) jammy; urgency=medium
 
   * Add creality appimage
